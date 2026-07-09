@@ -1,0 +1,33 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+
+
+<form method="GET">
+
+
+    <input type="search" placeholder="Search here..." name="search_filter">
+    <button type="submit">Search</button>
+
+</select>
+</form>
+
+<br>
+
+     
+{% for i in dash_dic %}
+<div class="card" style="width: 18rem;">
+  <img src="/{{i.image}}" class="card-img-top" alt="..." width="65px">
+  <div class="card-body">
+    <h5 class="card-title">Name:{{i.name}}</h5>
+    <p class="card-text">price:{{i.price}}</p>
+    <p class="card-text">total_amount:{{i.total_amount}}</p>
+    <p class="card-text">created_by:{{i.created_by}}</p>
+    <a href="{% url 'product' %}" class="btn btn-primary">My Product</a>
+  </div>
+</div>
+{% endfor %}
+    
+
+{% endblock content %}
+    
